@@ -23,7 +23,7 @@ namespace mvcwebapp_graph.Controllers
             _graphServiceClient = graphServiceClient;
        }
 
-        [AuthorizeForScopes(ScopeKeySection = "DownstreamApi:Scopes", AuthenticationScheme = OpenIdScheme)]
+        [AuthorizeForScopes(ScopesKeySection = "DownstreamApi:Scopes", AuthenticationScheme = OpenIdScheme)]
         public async Task<IActionResult> Index()
         {
             var user = await _graphServiceClient.Me.Request()

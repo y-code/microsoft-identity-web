@@ -13,7 +13,7 @@ using TodoListService.Models;
 namespace TodoListClient.Controllers
 {
     [Authorize]
-    [AuthorizeForScopes(ScopeKeySection = "TodoList:Scopes")]
+    [AuthorizeForScopes(ScopesKeySection = "TodoList:Scopes")]
     public class TodoListController : Controller
     {
         private IDownstreamApi _downstreamApi;

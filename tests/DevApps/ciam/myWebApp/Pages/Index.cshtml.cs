@@ -6,7 +6,7 @@ using Microsoft.Identity.Web;
 
 namespace myWebApp.Pages;
 
-[AuthorizeForScopes(ScopeKeySection = "DownstreamApi:Scopes")]
+[AuthorizeForScopes(ScopesKeySection = "DownstreamApi:Scopes")]
 public class IndexModel : PageModel
 {
     private readonly ILogger<IndexModel> _logger;

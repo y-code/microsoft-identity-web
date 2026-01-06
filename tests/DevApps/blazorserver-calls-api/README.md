@@ -182,7 +182,7 @@ Open the project in your IDE (like Visual Studio or Visual Studio Code) to confi
 1. Find the key `TenantId` and replace the existing value with your Azure AD tenant ID.
 1. Find the key `Domain` and replace the existing value with your Azure AD tenant name.
 1. Find the key `ClientSecret` and replace the existing value with the key you saved during the creation of the `WebApp-calls-API-blazor-server` app, in the Azure portal.
-1. Find the key `TodoListScope` and replace the existing value with Scope.
+1. Find the key `TodoListScopes` and replace the existing value with Scope.
 1. Find the key `TodoListBaseAddress` and replace the existing value with the base address of the ToDoListService-aspnetcore project (by default `https://localhost:44351`).
 
 ## Running the sample
@@ -260,7 +260,7 @@ Were we successful in addressing your learning objective? [Do consider taking a 
 
     ```csharp
    services.AddMicrosoftIdentityWebAppAuthentication(Configuration)
-           .EnableTokenAcquisitionToCallDownstreamApi(new string[] { Configuration["TodoList:TodoListScope"] })
+           .EnableTokenAcquisitionToCallDownstreamApi(Configuration.GetSection("TodoList:TodoListScopes").Get<string[]>())
            .AddInMemoryTokenCaches(); ;
     ```
 
@@ -324,7 +324,7 @@ Were we successful in addressing your learning objective? [Do consider taking a 
         {
             await GetToDoListService();
         }
-        [AuthorizeForScopes(ScopeKeySection = "TodoList:TodoListScope")]
+        [AuthorizeForScopes(ScopesKeySection = "TodoList:TodoListScopes")]
         private async Task GetToDoListService()
         {
             try
@@ -351,7 +351,7 @@ Were we successful in addressing your learning objective? [Do consider taking a 
     ```csharp
     private async Task PrepareAuthenticatedClient()
     {
-        var accessToken = await _tokenAcquisition.GetAccessTokenForUserAsync(new[] { _TodoListScope });
+        var accessToken = await _tokenAcquisition.GetAccessTokenForUserAsync(_TodoListScopes);
         Debug.WriteLine($"access token-{accessToken}");
         _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
         _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));

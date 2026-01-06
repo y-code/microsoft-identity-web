@@ -28,7 +28,7 @@ namespace mvcwebapp_graph.Controllers
         }
 
         [AuthorizeForScopes(
-            ScopeKeySection = "DownstreamB2CApi:Scopes", UserFlow = "b2c_1_susi", AuthenticationScheme = "B2C")]
+            ScopesKeySection = "DownstreamB2CApi:Scopes", UserFlow = "b2c_1_susi", AuthenticationScheme = "B2C")]
         public async Task<IActionResult> Index()
         {
             var value = await _downstreamApi.GetForUserAsync<Item>("DownstreamB2CApi",

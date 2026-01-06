@@ -119,7 +119,7 @@ Open the project in your IDE (like Visual Studio or Visual Studio Code) to confi
 
 1. Open the `Client\appsettings.json` file.
 1. Find the key `ClientSecret` and replace the existing value with the key you saved during the creation of the `WebApp-blazor-server` app, in the Azure portal.
-1. Find the key `TodoListScope` and replace the existing value with Scope.
+1. Find the key `TodoListScopes` and replace the existing value with Scopes.
 1. Find the key `TodoListBaseAddress` and replace the existing value with the base address of the ToDoListService-aspnetcore project (by default `https://localhost:44351`).
 
 ## Running the sample
@@ -201,7 +201,7 @@ This section, here, is only about the additional code added to let the Web app c
 
     ```csharp
    services.AddMicrosoftIdentityWebAppAuthentication(Configuration)
-           .EnableTokenAcquisitionToCallDownstreamApi(new string[] { Configuration["TodoList:TodoListScope"] })
+           .EnableTokenAcquisitionToCallDownstreamApi(Configuration.GetSection("TodoList:TodoListScopes").Get<string[]>())
            .AddInMemoryTokenCaches(); ;
     ```
 
@@ -232,7 +232,7 @@ This section, here, is only about the additional code added to let the Web app c
         {
             await GetToDoListService();
         }
-        [AuthorizeForScopes(ScopeKeySection = "TodoList:TodoListScope")]
+        [AuthorizeForScopes(ScopesKeySection = "TodoList:TodoListScopes")]
         private async Task GetToDoListService()
         {
             try
@@ -259,7 +259,7 @@ This section, here, is only about the additional code added to let the Web app c
     ```csharp
     private async Task PrepareAuthenticatedClient()
     {
-        var accessToken = await _tokenAcquisition.GetAccessTokenForUserAsync(new[] { _TodoListScope });
+        var accessToken = await _tokenAcquisition.GetAccessTokenForUserAsync(_TodoListScopes);
         Debug.WriteLine($"access token-{accessToken}");
         _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
         _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));

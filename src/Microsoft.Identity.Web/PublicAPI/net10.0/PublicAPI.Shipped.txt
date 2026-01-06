@@ -27,6 +27,8 @@ Microsoft.Identity.Web.AuthorizeForScopesAttribute.AuthenticationScheme.set -> v
 Microsoft.Identity.Web.AuthorizeForScopesAttribute.AuthorizeForScopesAttribute() -> void
 Microsoft.Identity.Web.AuthorizeForScopesAttribute.ScopeKeySection.get -> string?
 Microsoft.Identity.Web.AuthorizeForScopesAttribute.ScopeKeySection.set -> void
+Microsoft.Identity.Web.AuthorizeForScopesAttribute.ScopesKeySection.get -> string?
+Microsoft.Identity.Web.AuthorizeForScopesAttribute.ScopesKeySection.set -> void
 Microsoft.Identity.Web.AuthorizeForScopesAttribute.Scopes.get -> string![]?
 Microsoft.Identity.Web.AuthorizeForScopesAttribute.Scopes.set -> void
 Microsoft.Identity.Web.AuthorizeForScopesAttribute.UserFlow.get -> string?

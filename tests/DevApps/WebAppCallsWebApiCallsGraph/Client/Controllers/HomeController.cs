@@ -45,7 +45,7 @@ namespace WebApp_OpenIDConnect_DotNet.Controllers
         }
 
         [HttpGet]
-        [AuthorizeForScopes(ScopeKeySection = "SayHello:Scopes")]
+        [AuthorizeForScopes(ScopesKeySection = "SayHello:Scopes")]
         public async Task<ActionResult> SayHello()
         {
             var channel = GrpcChannel.ForAddress("https://localhost:5001");
@@ -63,7 +63,7 @@ namespace WebApp_OpenIDConnect_DotNet.Controllers
         }
 
         [HttpGet]
-        [AuthorizeForScopes(ScopeKeySection = "AzureFunction:Scopes")]
+        [AuthorizeForScopes(ScopesKeySection = "AzureFunction:Scopes")]
         public async Task<ActionResult> CallAzureFunction()
         {
             string message = await _downstreamApi.CallApiForUserAsync<string>(

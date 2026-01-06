@@ -4,6 +4,7 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Linq;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
@@ -40,6 +41,12 @@ namespace Microsoft.Identity.Web
         /// </summary>
         public string? ScopeKeySection { get; set; }
 
+
+        /// <summary>
+        /// Key section on the configuration file that holds the scopes value.
+        /// </summary>
+        public string? ScopesKeySection { get; set; }
+
         /// <summary>
         /// Azure AD B2C user flow.
         /// </summary>
@@ -62,14 +69,23 @@ namespace Microsoft.Identity.Web
                 if (msalUiRequiredException != null &&
                     IncrementalConsentAndConditionalAccessHelper.CanBeSolvedByReSignInOfUser(msalUiRequiredException))
                 {
-                    // the users cannot provide both scopes and ScopeKeySection at the same time
-                    if (!string.IsNullOrWhiteSpace(ScopeKeySection) && Scopes != null && Scopes.Length > 0)
+                    // the users can provide one of scopes, ScopeKeySection and ScopesKeySection at the same time
+                    if (
+                        new[]
+                        {
+                            !string.IsNullOrWhiteSpace(ScopeKeySection),
+                            !string.IsNullOrWhiteSpace(ScopesKeySection),
+                            Scopes != null && Scopes.Length > 0,
+                        }
+                        .Count(x => x) > 1
+                    )
                     {
                         throw new InvalidOperationException(
                             string.Format(
                                 CultureInfo.InvariantCulture,
                                 IDWebErrorMessage.ProvideEitherScopeKeySectionOrScopes,
                                 nameof(ScopeKeySection),
+                                nameof(ScopesKeySection),
                                 nameof(Scopes)));
                     }
 
@@ -105,6 +121,28 @@ namespace Microsoft.Identity.Web
                         {
                             throw new InvalidOperationException(IDWebErrorMessage.NoScopesProvided);
                         }
+                    }
+                    else if (!string.IsNullOrWhiteSpace(ScopesKeySection))
+                    {
+                        // Load the injected IConfiguration
+                        IConfiguration? configuration = context.HttpContext.RequestServices.GetService<IConfiguration>();
+
+                        if (configuration == null)
+                        {
+                            throw new InvalidOperationException(
+                                string.Format(
+                                    CultureInfo.InvariantCulture,
+                                    IDWebErrorMessage.ScopeKeySectionIsProvidedButNotPresentInTheServicesCollection,
+                                    nameof(ScopesKeySection)));
+                        }
+
+                        // Parse space-separated scopes from a string value
+                        // See Microsoft.Identity.Web.MicrosoftIdentityAuthenticationBaseOptions.Scopes
+                        incrementalConsentScopes = configuration[ScopesKeySection]?.Trim().Split(' ')
+                            // Read scopes in an array value
+                            // See Microsoft.Identity.Abstractions.DownstreamApiOptions
+                            ?? configuration.GetSection(ScopesKeySection)?.Get<string[]>()
+                            ?? new string[0];
                     }
                     else
                     {

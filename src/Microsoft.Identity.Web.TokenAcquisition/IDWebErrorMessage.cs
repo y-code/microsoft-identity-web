@@ -13,7 +13,7 @@ namespace Microsoft.Identity.Web
         public const string HttpContextAndHttpResponseAreNull = "IDW10002: Current HttpContext and HttpResponse arguments are null. Pass an HttpResponse argument. ";
 
         // Configuration IDW10100 = "IDW10100:"
-        public const string ProvideEitherScopeKeySectionOrScopes = "IDW10101: Either provide the '{0}' or the '{1}' to the 'AuthorizeForScopes'. ";
+        public const string ProvideEitherScopeKeySectionOrScopes = "IDW10101: Either provide the '{0}', the '{1}' or the '{2}' to the 'AuthorizeForScopes'. ";
         public const string ScopeKeySectionIsProvidedButNotPresentInTheServicesCollection = "IDW10102: The {0} is provided but the IConfiguration instance is not present in the services collection. ";
         public const string NoScopesProvided = "IDW10103: No scopes provided in scopes... ";
         public const string ConfigurationOptionRequired = "IDW10106: The '{0}' option must be provided. ";

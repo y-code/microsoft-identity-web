@@ -33,7 +33,7 @@ namespace blazorserver_client.Pages.ToDoPages
         /// Gets all todo list items.
         /// </summary>
         /// <returns></returns>
-        [AuthorizeForScopes(ScopeKeySection = "TodoList:TodoListScope")]
+        [AuthorizeForScopes(ScopesKeySection = "TodoList:TodoListScope")]
         private async Task GetToDoListService()
         {
             try

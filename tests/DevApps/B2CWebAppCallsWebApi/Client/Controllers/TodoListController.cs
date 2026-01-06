@@ -30,10 +30,10 @@ namespace TodoListClient.Controllers
         }
 
         // GET: TodoList
-        //[AuthorizeForScopes(ScopeKeySection = "TodoList:TodoListScope")]
+        //[AuthorizeForScopes(ScopesKeySection = "TodoList:TodoListScope")]
         [HttpGet]
         [AuthorizeForScopes(
-            ScopeKeySection = "TodoList:Scopes", UserFlow = Susi)] // Must be the same user flow as used in `GetAccessTokenForUserAsync()`
+            ScopesKeySection = "TodoList:Scopes", UserFlow = Susi)] // Must be the same user flow as used in `GetAccessTokenForUserAsync()`
         public async Task<ActionResult> Index()
         {
             var value = await _downstreamApi.GetForUserAsync<IEnumerable<Todo>>(ServiceName,

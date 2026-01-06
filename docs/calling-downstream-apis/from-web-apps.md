@@ -581,7 +581,7 @@ Store scopes in `appsettings.json` for better maintainability:
 **Controller:**
 ```csharp
 [Authorize]
-[AuthorizeForScopes(ScopeKeySection = "DownstreamApis:TodoList:Scopes:0")]
+[AuthorizeForScopes(ScopesKeySection = "DownstreamApis:TodoList:Scopes")]
 public class TodoListController : Controller
 {
     private readonly IDownstreamApi _downstreamApi;
@@ -600,7 +600,7 @@ public class TodoListController : Controller
         return View(todos);
     }
 
-    [AuthorizeForScopes(ScopeKeySection = "DownstreamApis:GraphAPI:Scopes:0")]
+    [AuthorizeForScopes(ScopesKeySection = "DownstreamApis:GraphAPI:Scopes")]
     public async Task<IActionResult> EmailTodos()
     {
         // If user hasn't consented to Mail.Send, they'll be prompted
@@ -627,7 +627,7 @@ public class AccountController : Controller
     private const string ResetPasswordFlow = "b2c_1_reset";
 
     [AuthorizeForScopes(
-        ScopeKeySection = "DownstreamApis:TodoList:Scopes:0",
+        ScopesKeySection = "DownstreamApis:TodoList:Scopes",
         UserFlow = SignUpSignInFlow)]
     public async Task<IActionResult> Index()
     {
@@ -662,7 +662,7 @@ using Microsoft.Identity.Web;
 using Microsoft.Identity.Abstractions;
 
 [Authorize]
-[AuthorizeForScopes(ScopeKeySection = "DownstreamApis:MyAPI:Scopes:0")]
+[AuthorizeForScopes(ScopesKeySection = "DownstreamApis:MyAPI:Scopes")]
 public class IndexModel : PageModel
 {
     private readonly IDownstreamApi _downstreamApi;
@@ -738,7 +738,7 @@ else
         await LoadTodosAsync();
     }
 
-    [AuthorizeForScopes(ScopeKeySection = "DownstreamApis:TodoList:Scopes:0")]
+    [AuthorizeForScopes(ScopesKeySection = "DownstreamApis:TodoList:Scopes")]
     private async Task LoadTodosAsync()
     {
         try
@@ -845,7 +845,7 @@ Conditional access policies can require additional authentication factors. The h
 
 ```csharp
 [Authorize]
-[AuthorizeForScopes(ScopeKeySection = "DownstreamApis:SecureAPI:Scopes:0")]
+[AuthorizeForScopes(ScopesKeySection = "DownstreamApis:SecureAPI:Scopes")]
 public class SecureDataController : Controller
 {
     private readonly IDownstreamApi _downstreamApi;
@@ -892,7 +892,7 @@ public class SecureDataController : Controller
 
 ✅ **Use `[AuthorizeForScopes]`** - Simplest approach for MVC controllers and Razor Pages
 
-✅ **Store scopes in configuration** - Use `ScopeKeySection = "DownstreamApis:ApiName:Scopes:0"` to reference the scopes in `appsettings.json`
+✅ **Store scopes in configuration** - Use `ScopesKeySection = "DownstreamApis:ApiName:Scopes"` to reference the scopes in `appsettings.json`
 
 ✅ **Apply at controller level** - Set default scopes on the controller, override on specific actions
 
